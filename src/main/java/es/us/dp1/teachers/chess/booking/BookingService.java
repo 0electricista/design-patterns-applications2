@@ -36,5 +36,8 @@ public class BookingService {
         return bookingRepository.findByTableIdAndBookingDateAndStatus(tableId, date, BookingStatus.CONFIRMED);
     }
 
-    // Ejercicio 1: añada aquí el método getBusyTables
+    @Transactional(readOnly = true)
+    public List<GameTable> getBusyTables(LocalDate from, LocalDate to, Long minHours) {
+        return tableRepository.findBusyTables(from, to, minHours);
+    }
 }

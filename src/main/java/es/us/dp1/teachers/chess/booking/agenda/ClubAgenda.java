@@ -3,10 +3,13 @@ package es.us.dp1.teachers.chess.booking.agenda;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.jpatterns.gof.CommandPattern;
+
 /**
  * Agenda del día del club (YA IMPLEMENTADA). Guarda qué franjas horarias de cada mesa
  * están ocupadas, con claves del tipo "M1@18".
  */
+@CommandPattern.Receiver
 public class ClubAgenda {
 
     private final Set<String> booked = new HashSet<>();

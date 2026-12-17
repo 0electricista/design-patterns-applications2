@@ -94,6 +94,9 @@ public class SecurityConfiguration {
                 // API de partidas de ajedrez (consulta pública; la creación usa el usuario autenticado si lo hay)
                 .requestMatchers("/api/v1/matches/**").permitAll()
 
+                // Simulacro CC2 #7 - Ejercicio 4
+                .requestMatchers(HttpMethod.GET, "/api/v1/tables/*/availability").hasAnyAuthority(ADMIN, PLAYER)
+
                 // El resto denegado
                 .anyRequest().denyAll()
             )

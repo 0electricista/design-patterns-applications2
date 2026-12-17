@@ -1,18 +1,27 @@
 package es.us.dp1.teachers.chess.booking.agenda;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+import org.jpatterns.gof.CommandPattern;
+
 /** Recepción del club: ejecuta las operaciones sobre la agenda y permite deshacerlas. */
+@CommandPattern.Invoker
 public class ReceptionDesk {
 
+    private final Deque<AgendaCommand> history = new ArrayDeque<>();
+
     public void run(AgendaCommand command) {
-        // TODO Ejercicio 2
+        command.execute();
+        history.push(command);
     }
 
     public void undoLast() {
-        // TODO Ejercicio 2
+        if (!history.isEmpty())
+            history.pop().undo();
     }
 
     public int getHistorySize() {
-        // TODO Ejercicio 2
-        return 0;
+        return history.size();
     }
 }
