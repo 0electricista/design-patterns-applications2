@@ -39,5 +39,8 @@ public class BroadcastService {
         return messageRepository.save(message);
     }
 
-    // Ejercicio 1: añada aquí el método getBroadcastsWhereUserWrote
+    @Transactional(readOnly = true)
+    public List<Broadcast> getBroadcastsWhereUserWrote(String username, List<Platform> platforms) {
+        return broadcastRepository.findBroadcastsWhereUserWrote(username, platforms);
+    }
 }

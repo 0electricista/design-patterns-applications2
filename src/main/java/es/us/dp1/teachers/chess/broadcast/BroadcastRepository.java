@@ -9,7 +9,8 @@ public interface BroadcastRepository extends CrudRepository<Broadcast, Integer> 
 
     List<Broadcast> findAll();
 
-    // Ejercicio 1: modifique esta consulta
-    @Query("SELECT b FROM Broadcast b")
+    @Query("SELECT DISTINCT m.broadcast FROM ChatMessage m "
+            + "WHERE m.author.username = ?1 AND m.broadcast.platform IN ?2 "
+            + "ORDER BY m.broadcast.scheduledAt DESC")
     List<Broadcast> findBroadcastsWhereUserWrote(String username, List<Platform> platforms);
 }

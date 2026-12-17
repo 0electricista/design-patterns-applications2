@@ -1,14 +1,18 @@
 package es.us.dp1.teachers.chess.broadcast.donations;
 
+import org.jpatterns.gof.StrategyPattern;
+
+@StrategyPattern.ConcreteStrategy
 public class PercentageCommission implements CommissionPolicy {
 
+    private final double percentage;
+
     public PercentageCommission(double percentage) {
-        // TODO Ejercicio 2
+        this.percentage = percentage;
     }
 
     @Override
     public double netAmount(double donation) {
-        // TODO Ejercicio 2
-        return 0;
+        return donation * (1 - percentage / 100);
     }
 }

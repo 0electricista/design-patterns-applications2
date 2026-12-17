@@ -1,14 +1,18 @@
 package es.us.dp1.teachers.chess.broadcast.format;
 
+import org.jpatterns.gof.DecoratorPattern;
+
+@DecoratorPattern.ConcreteComponent
 public class PlainText implements ChatText {
 
+    private final String text;
+
     public PlainText(String text) {
-        // TODO Ejercicio 2
+        this.text = text;
     }
 
     @Override
     public String render() {
-        // TODO Ejercicio 2
-        return null;
+        return text;
     }
 }

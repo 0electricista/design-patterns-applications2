@@ -1,14 +1,16 @@
 package es.us.dp1.teachers.chess.broadcast.format;
 
+import org.jpatterns.gof.DecoratorPattern;
+
+@DecoratorPattern.ConcreteDecorator
 public class BoldText extends TextDecorator {
 
     public BoldText(ChatText text) {
-        // TODO Ejercicio 2
+        super(text);
     }
 
     @Override
     public String render() {
-        // TODO Ejercicio 2
-        return null;
+        return "**" + wrapped.render() + "**";
     }
 }
