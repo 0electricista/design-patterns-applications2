@@ -5,10 +5,13 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import org.jpatterns.gof.CommandPattern;
+
 /**
  * Tablero de entrenamiento (YA IMPLEMENTADO). Guarda qué pieza hay en cada casilla
  * (p. ej. "e4" → "WN" = caballo blanco) y qué casillas están marcadas como pista.
  */
+@CommandPattern.Receiver
 public class TrainingBoard {
 
     private final Map<String, String> pieces = new HashMap<>();

@@ -39,5 +39,8 @@ public class PuzzleService {
         puzzleRepository.delete(puzzle);
     }
 
-    // Ejercicio 1: añada aquí el método getHardPuzzles
+    @Transactional(readOnly = true)
+    public List<Puzzle> getHardPuzzles(Long minAttempts, Double maxSuccessRate) {
+        return puzzleRepository.findHardPuzzles(minAttempts, maxSuccessRate);
+    }
 }

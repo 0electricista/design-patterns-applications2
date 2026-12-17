@@ -2,6 +2,9 @@ package es.us.dp1.teachers.chess.puzzle.plan;
 
 import java.util.List;
 
+import org.jpatterns.gof.CompositePattern;
+
+@CompositePattern.Component
 public interface TrainingItem {
 
     String getName();

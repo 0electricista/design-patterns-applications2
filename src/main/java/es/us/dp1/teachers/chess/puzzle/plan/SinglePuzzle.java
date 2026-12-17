@@ -2,33 +2,36 @@ package es.us.dp1.teachers.chess.puzzle.plan;
 
 import java.util.List;
 
+import org.jpatterns.gof.CompositePattern;
+
+@CompositePattern.Leaf
 public class SinglePuzzle implements TrainingItem {
 
+    private final String name;
+    private final int minutes;
+
     public SinglePuzzle(String name, int minutes) {
-        // TODO Ejercicio 2
+        this.name = name;
+        this.minutes = minutes;
     }
 
     @Override
     public String getName() {
-        // TODO Ejercicio 2
-        return null;
+        return name;
     }
 
     @Override
     public int getTotalPuzzles() {
-        // TODO Ejercicio 2
-        return 0;
+        return 1;
     }
 
     @Override
     public int getEstimatedMinutes() {
-        // TODO Ejercicio 2
-        return 0;
+        return minutes;
     }
 
     @Override
     public List<String> getPuzzleNames() {
-        // TODO Ejercicio 2
-        return null;
+        return List.of(name);
     }
 }

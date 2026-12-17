@@ -1,18 +1,30 @@
 package es.us.dp1.teachers.chess.puzzle.board;
 
+import org.jpatterns.gof.CommandPattern;
+
+@CommandPattern.ConcreteCommand
 public class MoveCommand implements BoardCommand {
 
+    private final TrainingBoard board;
+    private final String from;
+    private final String to;
+    private String captured; // lo necesario para poder deshacer
+
     public MoveCommand(TrainingBoard board, String from, String to) {
-        // TODO Ejercicio 2
+        this.board = board;
+        this.from = from;
+        this.to = to;
     }
 
     @Override
     public void execute() {
-        // TODO Ejercicio 2
+        captured = board.movePiece(from, to);
     }
 
     @Override
     public void undo() {
-        // TODO Ejercicio 2
+        board.movePiece(to, from);
+        if (captured != null)
+            board.placePiece(to, captured);
     }
 }
