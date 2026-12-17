@@ -183,3 +183,26 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #7: Reservas de mesas del club
+-- =====================================================================
+INSERT INTO game_table(id, code, table_type, hourly_rate) VALUES
+    (1, 'M1', 'STANDARD',   4.0),
+    (2, 'M2', 'STANDARD',   4.0),
+    (3, 'T1', 'TOURNAMENT', 6.0),
+    (4, 'V1', 'VIP',        10.0),
+    (5, 'M3', 'STANDARD',   4.0);
+
+-- player1=4, player2=5, player3=6, player4=7, player5=8
+INSERT INTO booking(id, table_id, player_id, booking_date, start_hour, hours, status) VALUES
+    (1,  1, 4, '2026-12-01', 10, 2, 'CONFIRMED'),
+    (2,  1, 5, '2026-12-01', 17, 3, 'CONFIRMED'),
+    (3,  1, 6, '2026-12-10', 18, 2, 'CANCELLED'),
+    (4,  2, 6, '2026-12-02', 19, 1, 'CONFIRMED'),
+    (5,  3, 7, '2026-12-05', 16, 3, 'CONFIRMED'),
+    (6,  3, 4, '2026-12-06', 16, 3, 'CONFIRMED'),
+    (7,  4, 8, '2026-12-12', 20, 2, 'CONFIRMED'),
+    (8,  4, 5, '2026-12-20', 10, 3, 'CONFIRMED'),
+    (9,  4, 6, '2026-12-20', 18, 2, 'CONFIRMED'),
+    (10, 2, 7, '2026-11-20', 12, 3, 'CONFIRMED');
