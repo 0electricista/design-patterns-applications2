@@ -1,3 +1,5 @@
+> 📝 **Simulacro del Control Check 2 #6 (Entrenamiento con puzzles).** El enunciado está en [ENUNCIADO.md](ENUNCIADO.md).
+
 # DP1 design patterns applications (chess)
 
 Chess application used in the design patterns live coding sessions of the Design

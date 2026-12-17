@@ -183,3 +183,30 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #6: Entrenamiento con puzzles
+-- =====================================================================
+INSERT INTO puzzle(id, title, theme, rating, fen) VALUES
+    (1, 'Mate del pasillo',      'MATE',    1200, '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1'),
+    (2, 'Horquilla de caballo',  'FORK',    1450, 'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1'),
+    (3, 'Clavada absoluta',      'PIN',     1600, '4k3/4r3/8/8/8/8/4Q3/4K3 b - - 0 1'),
+    (4, 'Final de torres',       'ENDGAME', 1900, '8/8/4k3/8/2R5/8/4K3/7r w - - 0 1'),
+    (5, 'Mate de Anastasia',     'MATE',    2100, '5r1k/4Nppp/8/8/8/8/8/4K2R w - - 0 1'),
+    (6, 'Doble ataque de dama',  'FORK',    1750, '4k3/8/8/8/8/8/1q6/4K2R b - - 0 1');
+
+-- player1=4, player2=5, player3=6, player4=7, player5=8
+INSERT INTO puzzle_attempt(id, puzzle_id, player_id, solved, seconds_spent, attempt_date) VALUES
+    (1,  1, 4, true,  25,  '2026-11-02'),
+    (2,  1, 5, true,  40,  '2026-11-03'),
+    (3,  1, 6, true,  18,  '2026-11-05'),
+    (4,  2, 4, true,  60,  '2026-11-06'),
+    (5,  2, 5, false, 120, '2026-11-06'),
+    (6,  2, 6, true,  35,  '2026-11-08'),
+    (7,  2, 7, false, 90,  '2026-11-09'),
+    (8,  3, 4, false, 75,  '2026-11-10'),
+    (9,  3, 8, false, 200, '2026-11-12'),
+    (10, 4, 5, true,  180, '2026-11-15'),
+    (11, 4, 6, false, 240, '2026-11-15'),
+    (12, 4, 7, false, 150, '2026-11-16'),
+    (13, 5, 6, false, 300, '2026-11-20');
