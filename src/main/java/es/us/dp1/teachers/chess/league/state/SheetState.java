@@ -1,5 +1,8 @@
 package es.us.dp1.teachers.chess.league.state;
 
+import org.jpatterns.gof.StatePattern;
+
+@StatePattern.State
 public interface SheetState {
 
     void start(MatchSheet sheet);

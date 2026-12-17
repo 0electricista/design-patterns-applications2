@@ -9,7 +9,11 @@ public interface ClubRepository extends CrudRepository<Club, Integer> {
 
     List<Club> findAll();
 
-    // Ejercicio 1: modifique esta consulta
-    @Query("SELECT c FROM Club c")
+    @Query("SELECT c FROM LeagueMatch m JOIN m.homeClub c "
+            + "WHERE m.status = es.us.dp1.teachers.chess.league.MatchStatus.PLAYED "
+            + "AND m.homeBoardPoints > m.awayBoardPoints "
+            + "GROUP BY c "
+            + "HAVING COUNT(m) >= ?1 "
+            + "ORDER BY COUNT(m) DESC, c.name ASC")
     List<Club> findClubsWithHomeWins(Long minWins);
 }

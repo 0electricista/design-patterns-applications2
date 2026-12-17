@@ -3,9 +3,12 @@ package es.us.dp1.teachers.chess.league.lineup;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jpatterns.gof.PrototypePattern;
+
 /**
  * Alineación de un club para una jornada: capitán y jugadores de los tableros 1 a 4.
  */
+@PrototypePattern.ConcretePrototype
 public class Lineup implements LineupTemplate {
 
     private String clubName;
@@ -20,8 +23,8 @@ public class Lineup implements LineupTemplate {
 
     @Override
     public Lineup copy() {
-        // TODO Ejercicio 2
-        return null;
+        // El constructor ya crea una lista nueva: la copia no comparte la lista con el original
+        return new Lineup(clubName, captain, boards);
     }
 
     public String getClubName() {

@@ -1,40 +1,43 @@
 package es.us.dp1.teachers.chess.league.state;
 
+import org.jpatterns.gof.StatePattern;
+
 /**
  * Acta de un encuentro de liga. Su comportamiento depende del estado en el que se encuentre.
  */
+@StatePattern.Context
 public class MatchSheet {
 
     private final String homeClub;
     private final String awayClub;
     private Double homePoints;
     private Double awayPoints;
+    private SheetState state;
 
     public MatchSheet(String homeClub, String awayClub) {
         this.homeClub = homeClub;
         this.awayClub = awayClub;
-        // TODO Ejercicio 2: el acta empieza en estado PROGRAMADO
+        this.state = new ScheduledState();
     }
 
     public void start() {
-        // TODO Ejercicio 2
+        state.start(this);
     }
 
     public void recordResult(double homePoints, double awayPoints) {
-        // TODO Ejercicio 2
+        state.recordResult(this, homePoints, awayPoints);
     }
 
     public void postpone() {
-        // TODO Ejercicio 2
+        state.postpone(this);
     }
 
     public String getStateName() {
-        // TODO Ejercicio 2
-        return null;
+        return state.getName();
     }
 
     public void setState(SheetState state) {
-        // TODO Ejercicio 2
+        this.state = state;
     }
 
     void setResult(double homePoints, double awayPoints) {

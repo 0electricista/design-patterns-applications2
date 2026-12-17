@@ -34,5 +34,8 @@ public class LeagueService {
         return matchRepository.save(match);
     }
 
-    // Ejercicio 1: añada aquí el método getClubsWithHomeWins
+    @Transactional(readOnly = true)
+    public List<Club> getClubsWithHomeWins(Long minWins) {
+        return clubRepository.findClubsWithHomeWins(minWins);
+    }
 }
