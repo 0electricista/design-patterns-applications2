@@ -183,3 +183,25 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #5: Retransmisiones en directo
+-- =====================================================================
+-- player1=4, player2=5, player3=6, player4=7, player5=8, player6=9
+INSERT INTO broadcast(id, name, commentator_id, scheduled_at, platform, peak_viewers) VALUES
+    (1, 'Final Sevilla Open en directo',  4, '2026-03-15 18:00:00', 'TWITCH',  1200),
+    (2, 'Analisis Memorial Capablanca',   5, '2026-09-21 20:00:00', 'YOUTUBE', 850),
+    (3, 'Blitz nocturno',                 4, '2026-11-30 23:00:00', 'TWITCH',  430),
+    (4, 'Clase abierta de finales',       6, '2026-12-01 19:00:00', 'KICK',    150),
+    (5, 'Previa Gran Prix Andalucia',     5, '2030-02-09 18:00:00', 'YOUTUBE', 0);
+
+INSERT INTO chat_message(id, broadcast_id, author_id, text, sent_at) VALUES
+    (1, 1, 6, 'Que sacrificio de dama!',          '2026-03-15 18:20:00'),
+    (2, 1, 7, 'Esto es tablas seguro',            '2026-03-15 18:25:00'),
+    (3, 1, 6, 'Las blancas tienen ventaja',       '2026-03-15 18:40:00'),
+    (4, 1, 8, 'Saludos desde Cadiz',              '2026-03-15 19:02:00'),
+    (5, 2, 6, 'Gran analisis de la apertura',     '2026-09-21 20:15:00'),
+    (6, 2, 9, 'Y si Cf3 en vez de e4?',           '2026-09-21 20:31:00'),
+    (7, 3, 6, 'Bandera!',                         '2026-11-30 23:12:00'),
+    (8, 3, 7, 'Increible el final de alfiles',    '2026-11-30 23:40:00'),
+    (9, 4, 7, 'Por fin entiendo la oposicion',    '2026-12-01 19:30:00');
