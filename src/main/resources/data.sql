@@ -183,3 +183,28 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #4: Liga de clubes
+-- =====================================================================
+INSERT INTO club(id, name, city, founded_year) VALUES
+    (1, 'Club Ajedrez Sevilla', 'Sevilla', 1925),
+    (2, 'Ajedrez Triana',       'Sevilla', 1978),
+    (3, 'Alfil Cordobes',       'Cordoba', 1950),
+    (4, 'Torre de Malaga',      'Malaga',  1999),
+    (5, 'Caballo Gaditano',     'Cadiz',   2005),
+    (6, 'Dama Onubense',        'Huelva',  2012);
+
+INSERT INTO league_match(id, home_club_id, away_club_id, round, match_date, home_board_points, away_board_points, status) VALUES
+    (1,  1, 2, 1, '2026-10-03', 3.0, 1.0, 'PLAYED'),
+    (2,  3, 4, 1, '2026-10-03', 2.0, 2.0, 'PLAYED'),
+    (3,  5, 6, 1, '2026-10-03', 2.5, 1.5, 'PLAYED'),
+    (4,  2, 3, 2, '2026-10-17', 3.5, 0.5, 'PLAYED'),
+    (5,  4, 5, 2, '2026-10-17', 1.0, 3.0, 'PLAYED'),
+    (6,  6, 1, 2, '2026-10-17', 1.5, 2.5, 'PLAYED'),
+    (7,  1, 3, 3, '2026-11-07', 2.5, 1.5, 'PLAYED'),
+    (8,  2, 5, 3, '2026-11-07', 4.0, 0.0, 'PLAYED'),
+    (9,  4, 6, 3, '2026-11-07', NULL, NULL, 'POSTPONED'),
+    (10, 3, 5, 4, '2027-01-16', NULL, NULL, 'SCHEDULED'),
+    (11, 5, 1, 4, '2027-01-16', NULL, NULL, 'SCHEDULED'),
+    (12, 6, 2, 4, '2027-01-16', NULL, NULL, 'SCHEDULED');
